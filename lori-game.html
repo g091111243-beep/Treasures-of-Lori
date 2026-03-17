@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="hy">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Լոռի Բերդի Գլուխկոտրուկ</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="effects.css">
+    <link rel="stylesheet" href="games.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@400;700;900&display=swap"
+        rel="stylesheet">
+</head>
+
+<body class="game-page">
+    <!-- Shared Background Elements -->
+    <div class="mountains-bg">
+        <div class="mountain-layer mountain-layer-1"></div>
+        <div class="mountain-layer mountain-layer-2"></div>
+    </div>
+    <div class="moon"></div>
+    <div id="leaves-container"></div>
+    <div id="butterflies-container"></div>
+    <div id="petals-container"></div>
+    <div id="fireflies-container"></div>
+    <div class="fog-layer"></div>
+    <div class="background-layer layer-mountains"></div>
+
+    <!-- Game Container -->
+    <div id="game-wrapper" class="game-container animate-fade">
+        <h1 class="game-title">Լոռի Բերդի Գլուխկոտրուկ</h1>
+
+        <div class="game-content jigsaw-layout">
+            <!-- Tray for loose pieces -->
+            <div id="puzzle-tray" class="puzzle-tray">
+                <!-- Scrambled pieces will be here -->
+            </div>
+
+            <!-- Puzzle Board (Target) -->
+            <div class="puzzle-board-container">
+                <div id="board-hint" class="board-hint"></div>
+                <div id="board" class="puzzle-board-grid">
+                    <!-- Slots will be here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Controls -->
+        <div class="game-controls">
+            <a href="index.html" class="btn btn-secondary">🗺️ Վերադառնալ Քարտեզ</a>
+            <div class="puzzle-controls-group">
+                <button id="hint-btn" class="btn btn-secondary">👁️ Թաքցնել հուշումը</button>
+                <button id="shuffle-btn" class="btn btn-primary">🔄 Սկսել նորից</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Info Section (Hidden by default) -->
+    <div id="lori-info" class="game-container info-container" style="display: none;">
+        <h1 class="game-title">Լոռի Բերդ</h1>
+        <div class="info-content">
+            <img src="https://hushardzan.am/wp-content/uploads/2024/06/%D4%BC%D5%B8%D5%BC%D5%AB-%D5%A2%D5%A5%D6%80%D5%A4.jpg" alt="Lori Fortress" class="info-main-img">
+            <div class="info-text">
+                <h2 class="info-subtitle">Անառիկ ամրոցի պատմությունը</h2>
+                <p><strong>Լոռի Բերդը</strong> միջնադարյան Հայաստանի ամենանշանավոր ամրոցներից է, որը հիմնադրել է Դավիթ
+                    Անհողին թագավորը 11-րդ դարում։ Այն եղել է Լոռու (Կյուրիկյան) թագավորության մայրաքաղաքը։ Բերդը
+                    գտնվում է ձորերով եզերված բնական անառիկ թերակղզու վրա։</p>
+
+                <div class="info-cards">
+                    <div class="info-card">
+                        <div class="info-card-icon">🏰</div>
+                        <div class="info-card-body">
+                            <h3>Ճարտարապետություն</h3>
+                            <p>Ամենատպավորիչը բերդի պարիսպն է, որի հաստությունը որոշ տեղերում հասնում է <strong>20
+                                    մետրի</strong>։</p>
+                        </div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-card-icon">🛁</div>
+                        <div class="info-card-body">
+                            <h3>Հարմարավետություն</h3>
+                            <p>Բերդն ունեցել է իր ժամանակի համար <strong>առաջադեմ ջրատար համակարգ</strong> և երկու
+                                բաղնիք, որոնք ջեռուցվել են հատուկ հնոցների միջոցով (կալորիֆերային համակարգ)։</p>
+                        </div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-card-icon">🛤️</div>
+                        <div class="info-card-body">
+                            <h3>Նշանակությունը</h3>
+                            <p>Բերդը ծառայել է որպես <strong>առևտրային և մշակութային կենտրոն</strong>՝ կապելով տարբեր
+                                երկրներ Մետաքսի ճանապարհի միջոցով։</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="game-controls">
+            <button id="play-again-btn" class="btn btn-secondary">Խաղալ կրկին</button>
+            <a href="index.html" class="btn btn-primary">Վերադառնալ Քարտեզ</a>
+        </div>
+    </div>
+
+    <!-- Victory Modal -->
+    <div id="victory-modal" class="modal">
+        <div class="modal-content animate-drop">
+            <h2>Շնորհավորում եմ! 🎉</h2>
+            <p>Դուք հաջողությամբ հավաքեցիք Լոռի Բերդի պատկերը։</p>
+            <div class="game-controls">
+                <button id="next-page-btn" class="btn btn-primary">Անցնել առաջ</button>
+            </div>
+        </div>
+    </div>
+    <!-- Scripts -->
+    <!-- Re-using main script for effects -->
+    <script src="user-manager.js"></script>
+    <script src="achievements.js"></script>
+    <script src="script.js"></script>
+    <script src="lori-game.js"></script>
+</body>
+
+</html>

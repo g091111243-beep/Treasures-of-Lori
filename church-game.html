@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="hy">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Եկեղեցու Բառերի Որոնում</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="effects.css">
+    <link rel="stylesheet" href="games.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@400;700;900&display=swap"
+        rel="stylesheet">
+</head>
+
+<body class="game-page">
+    <!-- Shared Background Elements -->
+    <div class="mountains-bg">
+        <div class="mountain-layer mountain-layer-1"></div>
+        <div class="mountain-layer mountain-layer-2"></div>
+    </div>
+    <div class="moon"></div>
+    <div id="leaves-container"></div>
+    <div id="butterflies-container"></div>
+    <div id="petals-container"></div>
+    <div id="fireflies-container"></div>
+    <div class="fog-layer"></div>
+    <div class="background-layer layer-mountains"></div>
+
+    <!-- Game Container -->
+    <div id="game-wrapper" class="game-container animate-fade">
+        <h1 class="game-title">Եկեղեցու Բառերի Որոնում</h1>
+
+        <div class="word-search-layout">
+            <!-- Word List -->
+            <div class="word-list">
+                <h3>Գտիր բառերը</h3>
+                <ul id="words-to-find"></ul>
+            </div>
+
+            <!-- Letter Grid -->
+            <div class="word-grid-container">
+                <div id="word-grid" class="word-grid"></div>
+            </div>
+        </div>
+
+        <!-- Game Controls -->
+        <div class="game-controls">
+            <a href="index.html" class="btn btn-secondary">🗺️ Վերադառնալ Քարտեզ</a>
+            <div class="puzzle-controls-group">
+                <button id="hint-btn" class="btn btn-secondary">💡 Ցույց տալ բառերը</button>
+                <button id="reset-btn" class="btn btn-primary">🔄 Նոր Խաղ</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Info Section (Hidden by default) -->
+    <div id="church-info" class="game-container info-container" style="display: none;">
+        <h1 class="game-title">Սուրբ Նիկոլայ եկեղեցի</h1>
+        <div class="info-content">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/6/63/Church_Amrakitc_2010.jpg" alt="Amrakits Church" class="info-main-img">
+            <div class="info-text">
+                <h2 class="info-subtitle">Սուրբ Նիկոլայ Հրաշագործի եկեղեցի</h2>
+                <p>Այս ինքնատիպ եկեղեցին գտնվում է Ստեփանավանի <strong>Ամրակից</strong> գյուղում։ Այն կառուցվել է 1846
+                    թվականին ուկրաինացի կազակների կողմից, ովքեր բնակություն էին հաստատել այստեղ։</p>
+
+                <div class="info-cards">
+                    <div class="info-card">
+                        <div class="info-card-icon">🏛️</div>
+                        <div class="info-card-body">
+                            <h3>Ոճը</h3>
+                            <p>Եկեղեցին կառուցված է <strong>նեո-ռուսական</strong> ճարտարապետական ոճով, ինչը այն
+                                տարբերում է հայկական եկեղեցիներից։ Օգտագործվել է տեղական <strong>կարմրավուն
+                                    տուֆը</strong>։</p>
+                        </div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-card-icon">🕊️</div>
+                        <div class="info-card-body">
+                            <h3>Ասոցիացիաներ</h3>
+                            <p>Այն ասոցացվում է խաղաղության և հոգևոր վերածննդի հետ։ Խորանը, մոմերի լույսն ու հին
+                                ճարտարապետությունը ստեղծում են առանձնահատուկ մթնոլորտ։</p>
+                        </div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-card-icon">🕯️</div>
+                        <div class="info-card-body">
+                            <h3>Նշանակությունը</h3>
+                            <p>Չնայած վնասվել է 1988-ի երկրաշարժից, եկեղեցին մնում է որպես Ստեփանավանի
+                                <strong>բազմամշակութային պատմության</strong> կարևորագույն խորհրդանիշ։
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="game-controls">
+            <button id="play-again-btn" class="btn btn-secondary">Խաղալ կրկին</button>
+            <a href="index.html" class="btn btn-primary">Վերադառնալ Քարտեզ</a>
+        </div>
+    </div>
+
+    <!-- Victory Modal -->
+    <div id="victory-modal" class="modal">
+        <div class="modal-content animate-drop">
+            <h2>Շնորհավորում եմ! 🎉</h2>
+            <p>Դուք գտաք բոլոր բառերը:</p>
+            <div class="game-controls">
+                <button id="next-page-btn" class="btn btn-primary">Անցնել առաջ</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="user-manager.js"></script>
+    <script src="achievements.js"></script>
+    <script src="script.js"></script>
+    <script src="church-game.js"></script>
+</body>
+
+</html>

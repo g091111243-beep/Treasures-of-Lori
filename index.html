@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="hy">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Լոռվա Գանձերը</title>
+    <meta name="description" content="Լոռու մարզի պատմական վայրերի ինտերակտիվ արկածային խաղ">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="effects.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@400;600;700;900&family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Background & Effects -->
+    <div class="background-layer"></div>
+    <div class="fog-layer"></div>
+    <div id="leaves-container"></div>
+    <div id="butterflies-container"></div>
+    <div id="petals-container"></div>
+    <div id="fireflies-container"></div>
+
+    <!-- Header -->
+    <header class="main-header">
+        <div id="clouds-container"></div>
+
+        <h1 class="animate-drop">Լոռվա Գանձերը</h1>
+
+        <p class="animate-fade">
+            <span id="chip-museum" class="location-chip">Ստեփանավան
+                <span class="header-tooltip">Շահումյան թանգարան — Բացիր խաղը</span>
+            </span>
+            <span class="location-dot">•</span>
+            <span id="chip-lori" class="location-chip">Լոռի Բերդ
+                <span class="header-tooltip">Լոռի Բերդ — Բացիր խաղը</span>
+            </span>
+            <span class="location-dot">•</span>
+            <span id="chip-church" class="location-chip">Ամրակից
+                <span class="header-tooltip">Սուրբ Նիկոլայ եկեղեցի — Բացիր խաղը</span>
+            </span>
+            <span class="location-dot">•</span>
+            <span id="chip-dendro" class="location-chip">Գյուլագարակ
+                <span class="header-tooltip">Դենդրոպարկ — Բացիր խաղը</span>
+            </span>
+        </p>
+
+        <div id="user-welcome" class="user-welcome-bar"></div>
+    </header>
+
+    <!-- Instruction Bar -->
+    <div class="instruction-bar animate-fade">
+        <span class="pulse">🖱️ Շարժիր քարտեզը</span>
+        <span class="divider">|</span>
+        <span class="pulse">🔍 Zoom արա</span>
+        <span class="divider">|</span>
+        <span class="pulse">🔒 Բացիր գաղտնիքները</span>
+    </div>
+
+    <!-- Intro Cloud Animation -->
+    <div id="intro-clouds" class="clouds-intro">
+        <div class="cloud-half left"></div>
+        <div class="cloud-half right"></div>
+    </div>
+
+    <!-- Map Frame -->
+    <div class="perspective-container">
+        <div class="window-frame" id="main-frame">
+            <div class="map-scroll-container" id="container">
+                <div class="map-content" id="map-content">
+
+                    <!-- Google Map -->
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d48344.43725796213!2d44.3853507!3d41.011681!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1shy!2sam!4v1700000000000"
+                        class="full-google-map"></iframe>
+                    <div class="map-overlay-tint"></div>
+
+                    <!-- Game Zones -->
+                    <div id="zone-museum" class="lock-zone museum-pos">
+                        <div class="gray-overlay"></div>
+                        <a href="museum-game.html" class="lock-btn">🔒</a>
+                        <span class="custom-tooltip">Շահումյանի Թանգարան</span>
+                    </div>
+
+                    <div id="zone-lori" class="lock-zone lori-pos">
+                        <div class="gray-overlay"></div>
+                        <a href="lori-game.html" class="lock-btn">🔒</a>
+                        <span class="custom-tooltip">Լոռի Բերդ</span>
+                    </div>
+
+                    <div id="zone-church" class="lock-zone church-pos">
+                        <div class="gray-overlay"></div>
+                        <a href="church-game.html" class="lock-btn">🔒</a>
+                        <span class="custom-tooltip">Սուրբ Նիկոլայ Եկեղեցի</span>
+                    </div>
+
+                    <div id="zone-dendro" class="lock-zone dendro-pos">
+                        <div class="gray-overlay"></div>
+                        <a href="dendro-game.html" class="lock-btn">🔒</a>
+                        <span class="custom-tooltip">Դենդրոպարկ</span>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Registration Modal -->
+    <div id="registration-modal" class="modal-overlay" style="display:none;">
+        <div class="modal-card">
+            <h2>🗺️ Բարի Գալուստ</h2>
+            <p>Մուտքագրեք ձեր տվյալները՝ արկածը սկսելու համար</p>
+            <form id="reg-form"
+                onsubmit="event.preventDefault(); userManager.register(this.fname.value, this.lname.value, this.age.value);">
+                <div class="form-group">
+                    <input type="text" name="fname" placeholder="Անուն" required autocomplete="off">
+                </div>
+                <div class="form-group">
+                    <input type="text" name="lname" placeholder="Ազգանուն" required autocomplete="off">
+                </div>
+                <div class="form-group">
+                    <input type="number" name="age" placeholder="Տարիք" required min="5" max="99">
+                </div>
+                <button type="submit" class="btn btn-primary" style="width:100%; padding:15px; font-size:1.05rem;">
+                    Սկսել Արկածը ✦
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Dashboard -->
+    <section id="dashboard-section" class="dashboard-section">
+        <h2 class="section-title">
+            Մասնակիցների Առաջընթաց
+            <span class="participants-count" id="participants-label">👥 0</span>
+        </h2>
+
+        <div class="dashboard-grid">
+            <div class="leaderboard-panel">
+                <h3>📊 Բոլոր Մասնակիցները</h3>
+                <div class="table-responsive">
+                    <table class="leaderboard-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Անուն Ազգանուն</th>
+                                <th>Առաջընթաց</th>
+                            </tr>
+                        </thead>
+                        <tbody id="leaderboard-body">
+                            <!-- JS populates -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="champions-panel">
+                <h3>🏆 Պահապաններ</h3>
+                <div id="champions-container" class="champions-grid">
+                    <!-- JS populates -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="user-manager.js"></script>
+    <script src="achievements.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>
